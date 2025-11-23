@@ -22,17 +22,24 @@ class KafkaBootStrap {
         )
     }
 
+    fun bootstrapServers(): String {
+        return kafkaContainer.bootstrapServers
+    }
+
     fun createTopic(topic: String, partitions: Int = 1, replicationFactor: Short = 1) {
         val newTopic = NewTopic(topic, partitions, replicationFactor)
         adminClient.createTopics(listOf(newTopic)).all().get()
     }
 
-    fun createProducer(): KafkaProducer<String, String> {
+    fun createProducer(
+        props: Map<String, Any> = emptyMap()
+    ): KafkaProducer<String, String> {
         return Properties().apply {
             setProperty(ProducerConfig.BOOTSTRAP_SERVERS_CONFIG, kafkaContainer.bootstrapServers)
             setProperty(ProducerConfig.KEY_SERIALIZER_CLASS_CONFIG, StringSerializer::class.java.name)
             setProperty(ProducerConfig.VALUE_SERIALIZER_CLASS_CONFIG, StringSerializer::class.java.name)
             setProperty(ProducerConfig.CLIENT_ID_CONFIG, "test-producer")
+            putAll(props)
         }.let {
             KafkaProducer(it)
         }
