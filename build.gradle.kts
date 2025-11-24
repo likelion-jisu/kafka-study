@@ -13,10 +13,12 @@ dependencies {
     testImplementation(kotlin("test"))
     // kafka 3.9.0 까지는 취약점 존재
     testImplementation("org.apache.kafka:kafka-clients:4.1.0")
+    testImplementation("io.confluent.parallelconsumer:parallel-consumer-core:0.5.3.3")
     // kafka 1.21.3 -> testcontainers 1.21.3 -> commons-compress 1.24.0 (취약점 존재)
     testImplementation("org.testcontainers:testcontainers:2.0.1")
     testImplementation("org.testcontainers:kafka:1.21.3")
     testImplementation("org.slf4j:slf4j-simple:2.0.16")
+    testImplementation("org.junit.jupiter:junit-jupiter:6.0.1")
 }
 
 tasks.test {
