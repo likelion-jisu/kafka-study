@@ -21,6 +21,8 @@ dependencies {
 
 tasks.test {
     useJUnitPlatform()
+    systemProperty("org.slf4j.simpleLogger.showDateTime", true)
+    systemProperty("org.slf4j.simpleLogger.dateTimeFormat", "yyyy-MM-dd HH:mm:ss.SSS")
     systemProperty("org.slf4j.simpleLogger.defaultLogLevel", "WARN")
     // 카프카 로그가 보고 싶으면 레벨을 적절히 변경한다.
     systemProperty("org.slf4j.simpleLogger.log.org.apache.kafka", "WARN")
